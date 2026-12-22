@@ -5,9 +5,4 @@ namespace: security
 
 resources:
   - namespace.yaml
-  - manifests/configmap.yaml
-  - manifests/secret.yaml
   - manifests/persistentvolumeclaim.yaml
-  - manifests/service.yaml
-  - manifests/deployment.yaml
-  - manifests/ingress.yaml
