@@ -1,0 +1,44 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: storage-test
+  namespace: security
+
+spec:
+  replicas: 1
+
+  selector:
+    matchLabels:
+      app: storage-test
+
+  template:
+    metadata:
+      labels:
+        app: storage-test
+
+    spec:
+      containers:
+      - name: alpine
+
+        image: alpine:latest
+
+        command:
+          - /bin/sh
+          - -c
+
+        args:
+          - |
+            while true
+            do
+              date >> /recordings/test.txt
+              sleep 30
+            done
+
+        volumeMounts:
+        - name: recordings
+          mountPath: /recordings
+
+      volumes:
+      - name: recordings
+        persistentVolumeClaim:
+          claimName: camera-recordings-pvc
