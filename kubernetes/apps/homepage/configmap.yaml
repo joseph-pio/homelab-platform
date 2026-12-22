@@ -1,0 +1,40 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: homepage-config
+  namespace: homepage
+
+data:
+  settings.yaml: |
+    title: Joey Homelab
+    theme: dark
+
+  services.yaml: |
+    - Media:
+        - Jellyfin:
+            href: http://10.0.0.184:8096
+            description: Personal media server
+
+        - Plex:
+            href: http://10.0.0.184:32400/web
+            description: Plex media server
+
+    - Kubernetes:
+        - Homepage:
+            href: http://homepage.local
+            description: Kubernetes dashboard
+
+  widgets.yaml: |
+    - resources:
+        label: Server
+        cpu: true
+        memory: true
+        disk: /
+
+    - resources:
+        label: Media Storage
+        disk: /mnt/joey_storage
+
+    - resources:
+        label: Backup Storage
+        disk: /mnt/joey_backup

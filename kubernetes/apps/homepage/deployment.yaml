@@ -18,3 +18,48 @@ spec:
           image: ghcr.io/gethomepage/homepage:latest
           ports:
             - containerPort: 3000
+          env:
+            - name: HOMEPAGE_ALLOWED_HOSTS
+              value: "homepage.local,10.0.0.184,localhost"
+
+          volumeMounts:
+            - name: homepage-data
+              mountPath: /app/config
+
+            - name: homepage-config
+              mountPath: /app/config/settings.yaml
+              subPath: settings.yaml
+
+            - name: homepage-config
+              mountPath: /app/config/services.yaml
+              subPath: services.yaml
+
+            - name: joey-storage
+              mountPath: /mnt/joey_storage
+              readOnly: true
+
+            - name: joey-backup
+              mountPath: /mnt/joey_backup
+              readOnly: true
+
+            - name: homepage-config
+              mountPath: /app/config/widgets.yaml
+              subPath: widgets.yaml
+
+      volumes:
+        - name: homepage-data
+          emptyDir: {}
+
+        - name: homepage-config
+          configMap:
+            name: homepage-config
+
+        - name: joey-storage
+          hostPath:
+            path: /mnt/joey_storage
+            type: Directory
+
+        - name: joey-backup
+          hostPath:
+            path: /mnt/joey_backup
+            type: Directory
