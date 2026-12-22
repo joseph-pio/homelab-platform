@@ -3,3 +3,4 @@ kind: Kustomization
 
 resources:
   - persistentvolume-security.yaml
+  - persistentvolume-scrypted.yaml
