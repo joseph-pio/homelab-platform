@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: scrypted
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: scrypted
+  template:
+    metadata:
+      labels:
+        app: scrypted
+    spec:
+      containers:
+        - name: scrypted
+          image: koush/scrypted:latest
+          ports:
+            - containerPort: 10443
+          volumeMounts:
+            - name: scrypted-data
+              mountPath: /server/volume
+      volumes:
+        - name: scrypted-data
+          persistentVolumeClaim:
+            claimName: scrypted-data-pvc
